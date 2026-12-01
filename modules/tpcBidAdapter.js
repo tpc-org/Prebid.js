@@ -51,9 +51,11 @@ const MAX_SYNC_COUNT = 10;
 // sites Prebid core sends a rendered bid's burl straight to the partner, so
 // TPC never sees the billable impression; Kontext invoices on TPC's numbers.
 // dsp-connector logs each beacon as a billed callback (partner_price = cpm),
-// which the dashboard's kontext_sync turns into Kontext revenue.
+// which the dashboard's kontext_sync turns into Kontext revenue. rt
+// (RichTraffic's Magnite connection, HOL-175) is measured the same way until a
+// Magnite report exists; dsp-connector accepts rt beacons too.
 const BILLING_BEACON_URL = 'https://dsp.tpcsrv.com/event/direct/billed';
-const BILLING_BEACON_BIDDERS = ['kontext'];
+const BILLING_BEACON_BIDDERS = ['kontext', 'rt'];
 
 const converter = ortbConverter({
   processors: pbsExtensions,
