@@ -529,6 +529,17 @@ describe('TPC Bid Adapter', function () {
       )).to.equal(true);
     });
 
+    it('fires the TPC billing beacon for an rt (RichTraffic via Magnite) win', () => {
+      spec.onBidWon(kontextWin({
+        cpm: 2.4,
+        params: [{ accountId: 'acct', placementId: 'creative-fabrica-036295a1' }],
+        meta: { adapterCode: 'rt' },
+      }));
+      expect(triggerPixelStub.calledOnceWith(
+        'https://dsp.tpcsrv.com/event/direct/billed?p=creative-fabrica-036295a1&b=rt&cpm=2.4&a=auc-1&i=ad%201'
+      )).to.equal(true);
+    });
+
     it('fires pbsWurl and the beacon for a Kontext win carrying both', () => {
       spec.onBidWon(kontextWin({ pbsWurl: 'https://pbs.example/event?t=win' }));
       expect(triggerPixelStub.callCount).to.equal(2);
